@@ -1,53 +1,142 @@
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px;
-    background: #f4f4f4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* A slightly more modern font */
+    display: flex; /* Use flexbox to center content perfectly */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Make sure the body takes up the full viewport height */
+    margin: 0;
+    /* Deeper, more luxurious blue gradient */
+    background: linear-gradient(135deg, #001f3f 0%, #0074d9 100%); 
 }
 
+/* --- The Luxury Box (Login Container) --- */
 .box {
-    max-width: 320px;
-    margin: auto;
-    padding: 25px;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    background: white;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%; /* Better responsiveness */
+    padding: 50px 40px; /* More generous padding */
+    border-radius: 25px; /* Softer, more luxurious rounded corners */
+    background: rgba(255, 255, 255, 0.95); /* Slightly transparent white for depth */
+    
+    /* The 3D and Luxury Effect */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3), /* Deeper shadow for elevation */
+        0 0 40px rgba(0, 116, 217, 0.4); /* Blue outer glow */
+    
+    /* Luxury internal gradient for a subtle shine on the box */
+    background: linear-gradient(180deg, #fefefe 0%, #e9e9e9 100%);
+    
+    /* For the luxury-style text inside */
+    color: #001f3f; 
 }
 
+/* --- REMINDER LOGO/TITLE STYLE (NEW) --- */
+.reminder-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.reminder-header::before {
+    /* Creates a subtle 'logo' or icon effect above the text */
+    content: '🔔'; /* Reminder Bell Emoji */
+    display: block;
+    font-size: 3em; /* Large icon */
+    margin-bottom: 10px;
+    
+    /* Gradient Color for the Icon */
+    background: linear-gradient(45deg, #00bfff 0%, #0054b4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Subtle 3D lift for the icon */
+    transform: perspective(1px) translateY(-5px); 
+}
+
+.reminder-header h2 {
+    font-size: 2.5em;
+    font-weight: 900;
+    margin: 0;
+    
+    /* Gradient Color for the Text */
+    background: linear-gradient(90deg, #0074d9 0%, #00bfff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Text Shadow for 3D/Embossed Effect */
+    text-shadow: 
+        1px 1px 0 #0054b4, /* Base shadow for depth */
+        2px 2px 0 rgba(0, 0, 0, 0.1), /* Secondary shadow for more pop */
+        0 0 10px rgba(0, 116, 217, 0.5); /* Soft glow */
+}
+/* --- END OF REMINDER STYLES --- */
+
+/* --- Inputs (Text Fields) --- */
 input {
-    width: 90%;
-    padding: 8px;
-    margin: 10px 0;
-    border-radius: 5px;
-    border: 1px solid #aaa;
-    font-size: 14px;
+    width: 100%; /* Fill the container */
+    padding: 15px; /* Larger hit area */
+    margin: 15px 0;
+    border-radius: 12px; /* More rounded corners */
+    border: 2px solid #0074d9; /* Solid blue border */
+    font-size: 17px;
+    transition: all 0.3s ease; /* Smooth transitions for hover/focus */
+    background-color: #f7f9fc; /* Off-white background */
+    
+    /* Subtle inner shadow for a 'pressed-in' 3D effect */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+input:focus {
+    outline: none; /* Remove default focus outline */
+    border-color: #00bfff; /* Lighter, glowing focus border */
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.2), 
+        0 0 10px rgba(0, 116, 217, 0.6); /* Stronger glow on focus */
+}
+
+/* --- Button (Login Action) --- */
 button {
-    padding: 10px 20px;
-    background: #0984e3;
+    padding: 15px 30px;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 12px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 18px;
+    font-weight: bold;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    
+    /* Blue button gradient for depth */
+    background: linear-gradient(180deg, #0074d9 0%, #0054b4 100%);
+    
+    /* Button 3D effect (Subtle lift) */
+    box-shadow: 0 5px 15px rgba(0, 116, 217, 0.4);
 }
 
 button:hover {
-    background: #0984e3
+    /* Slightly darker gradient on hover */
+    background: linear-gradient(180deg, #0054b4 0%, #003366 100%);
+    box-shadow: 0 8px 20px rgba(0, 116, 217, 0.6); /* More pronounced shadow */
+    transform: translateY(-2px); /* Subtle lift effect */
 }
 
+button:active {
+    transform: translateY(1px); /* Press-down effect */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Minimal shadow when pressed */
+}
+
+/* --- Sign Up Link --- */
 .signup-link {
     display: inline-block;
-    margin-top: 10px;
-    color: #0984e3;
+    margin-top: 20px;
+    color: #0074d9; 
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
 .signup-link:hover {
+    color: #00bfff; /* Lighter blue on hover */
     text-decoration: underline;
 }

@@ -1,0 +1,96 @@
+/* --- Global Styles & Base Font Setup --- */
+body {
+    /* Sets a pleasant light background for the area outside the main content block */
+    background-color: #f4f7fa; 
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333; 
+    /* Ensures smooth font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Main Container with Blue Gradient (requires <div class="about-container">) --- */
+.about-container { 
+    max-width: 900px;
+    margin: 40px auto; /* Centers the container horizontally */
+    padding: 30px 40px;
+    border-radius: 12px;
+    /* Soft, pronounced shadow for a 3D lift/premium effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+    
+    /* 🎨 **The Blue Gradient Design** 🎨 */
+    /* A deep, rich blue gradient for a premium look */
+    background: linear-gradient(145deg, #1e3c72 0%, #2a5298 100%); 
+    
+    color: #f0f8ff; /* Light, off-white text for high contrast */
+}
+
+/* --- Typography and Structure --- */
+
+/* Primary Heading (About Page) */
+.about-container h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #d1eaff; /* Bright light blue for the main title */
+    text-align: center;
+    margin-bottom: 25px;
+    /* Subtle divider */
+    border-bottom: 3px solid rgba(255, 255, 255, 0.2); 
+    padding-bottom: 10px;
+}
+
+/* Secondary Headings (Key Features, Our Vision) */
+.about-container h3 {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: #a8d5ff; /* Slightly darker light blue */
+    margin-top: 40px;
+    margin-bottom: 15px;
+    /* Subtle text shadow for a dimensional effect */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); 
+}
+
+/* Paragraph Text */
+.about-container p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    opacity: 0.95; 
+}
+
+/* Strong/Bold text within the content */
+.about-container strong {
+    font-weight: 700;
+    color: #fff; /* Pure white for maximum emphasis */
+}
+
+/* --- List Styles (Key Features) --- */
+.about-container ul {
+    list-style: none; /* Removes default bullet points */
+    padding: 0;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.about-container ul li {
+    padding: 10px 0;
+    font-size: 1.1em;
+    /* Subtle visual separation */
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1); 
+    display: flex; 
+    align-items: flex-start;
+}
+
+.about-container ul li:last-child {
+    border-bottom: none;
+}
+
+/* Custom Bullet Point Styling */
+.about-container ul li::before {
+    content: '★'; /* Star icon for a clean look */
+    color: #6a93cb; /* A medium blue for the icon */
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-right: 15px;
+    transform: translateY(1px); 
+}

@@ -1,74 +1,135 @@
 * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    body {
-      background: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #001f3f 0%, #0074d9 100%);
+}
 
-    .container {
-      background: #fff;
-      padding: 30px 25px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-    }
+.container {
+    max-width: 450px;
+    width: 90%;
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(0, 116, 217, 0.4);
+    background: linear-gradient(180deg, #fefefe 0%, #e9e9e9 100%);
+    text-align: center;
+    color: #001f3f;
+}
 
-    h2 {
-      margin-bottom: 20px;
-      color: #333;
-    }
+/* --- REMINDER LOGO/TITLE STYLE (NEW 3D GRADIENT HEADER) --- */
+.reminder-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
 
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 14px;
-    }
+.reminder-header::before {
+    /* Creates the 'logo' or icon effect above the text */
+    content: '🔔'; /* Reminder Bell Emoji */
+    display: block;
+    font-size: 3em; /* Large icon */
+    margin-bottom: 10px;
+    
+    /* Gradient Color for the Icon */
+    background: linear-gradient(45deg, #00bfff 0%, #0054b4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Subtle 3D lift for the icon */
+    transform: perspective(1px) translateY(-5px); 
+}
 
-    input:focus {
-      border-color: #0984e3;
-      outline: none;
-    }
+.reminder-header h2 {
+    font-size: 2.5em; 
+    font-weight: 900;
+    margin: 0;
+    
+    /* Gradient Color for the Text */
+    background: linear-gradient(90deg, #0074d9 0%, #00bfff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Text Shadow for 3D/Embossed Effect */
+    text-shadow: 
+        1px 1px 0 #0054b4, /* Base shadow for depth */
+        2px 2px 0 rgba(0, 0, 0, 0.1), /* Secondary shadow for more pop */
+        0 0 10px rgba(0, 116, 217, 0.5); /* Soft glow */
+}
+/* --- END OF REMINDER STYLES --- */
 
-    button {
-      width: 100%;
-      padding: 10px;
-      background: #0984e3;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 10px;
-    }
+input {
+    width: calc(100% - 30px);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 2px solid #0074d9;
+    font-size: 17px;
+    transition: all 0.3s ease;
+    background-color: #f7f9fc;
+    display: block;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
 
-    button:hover {
-      background: #0984e3;
-    }
+input:focus {
+    outline: none;
+    border-color: #00bfff;
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.2),
+        0 0 10px rgba(0, 116, 217, 0.6);
+}
 
-    .footer {
-      margin-top: 15px;
-      font-size: 13px;
-    }
+button {
+    padding: 15px 30px;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    background: linear-gradient(180deg, #0074d9 0%, #0054b4 100%);
+    box-shadow: 0 5px 15px rgba(0, 116, 217, 0.4);
+}
 
-    .footer a {
-      color: #0984e3;
-      text-decoration: none;
-    }
+button:hover {
+    background: linear-gradient(180deg, #0054b4 0%, #003366 100%);
+    box-shadow: 0 8px 20px rgba(0, 116, 217, 0.6);
+    transform: translateY(-2px);
+}
 
-    .footer a:hover {
-      text-decoration: underline;
-    }
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.footer a {
+    color: #0074d9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #00bfff;
+    text-decoration: underline;
+}

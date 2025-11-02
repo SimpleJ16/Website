@@ -1,121 +1,391 @@
- * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, sans-serif;
-    }
+*, *::before, *::after {
+    /* Use 'border-box' globally for predictable sizing */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    body {
-      background-color: #f6f6f6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+body {
+    /* Subtle blue gradient background for a serene, oceanic feel */
+    background: linear-gradient(135deg, #e0f7ff 0%, #f6f6f6 50%, #d0efff 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    /* Main text color: #333 */
+    color: #333;
+    /* Smooth fade-in animation for the entire page */
+    animation: fadeIn 0.8s ease-in-out;
+}
 
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Header and Navigation --- */
+header {
+    /* Subtle 3D lift with a hint of blue shadow */
+    box-shadow: 0 2px 12px rgba(0, 148, 251, 0.15);
+    background: linear-gradient(90deg, #ffffff 0%, #f0f8ff 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(0, 148, 251, 0.1);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    /* Deep blue text color with a subtle gradient effect */
+    background: linear-gradient(45deg, #004a75 0%, #0094fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* Enhanced text shadow for 3D letterpress */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.9), 0 0 5px rgba(0, 148, 251, 0.2);
+}
+
+/* --- Header Icons and Logo --- */
+header div {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+header span {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #0094fb;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header span:hover {
+    background-color: rgba(0, 148, 251, 0.1);
+    transform: scale(1.1);
+    color: #004a75;
+}
+
+/* Make icons more visible and add subtle shadow */
+header span.icon {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure the container div is properly aligned */
+header > div {
+    margin-left: auto;
+}
+
+/* --- Section Title --- */
+.section-title {
+    margin: 30px 25px 20px;
+    /* Secondary text color with a blue tint */
+    color: #0066cc;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    /* Subtle underline with blue gradient */
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #0094fb 0%, #00bfff 100%);
+    border-radius: 2px;
+}
+
+/* --- Reminder Container (New for better layout) --- */
+.reminder-container {
+    padding: 0 25px;
+}
+
+/* --- Reminder Card (The Main 3D Focus) --- */
+.reminder {
+    /* Enhanced white-to-blue gradient for a premium shine */
+    background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e0f7ff 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    margin: 12px 0;
+    border-radius: 18px;
+    /* Soft blue border for definition */
+    border: 1px solid rgba(0, 148, 251, 0.2);
+    
+    /* Deep 3D Shadow with blue tint */
+    box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.1), 
+        0 0 2px rgba(0, 148, 251, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    /* Smooth entry animation */
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Enhanced Hover Effect for 3D Feel */
+.reminder:hover {
+    /* Lift and slight rotation for dynamism */
+    transform: translateY(-5px) rotate(0.5deg);
+    /* Stronger shadow with blue glow */
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.15), 
+        0 0 20px rgba(0, 148, 251, 0.3);
+    border-color: rgba(0, 148, 251, 0.4);
+}
+
+/* --- Reminder Content --- */
+.reminder-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.circle {
+    width: 24px;
+    height: 24px;
+    /* Primary blue border with gradient */
+    border: 3px solid #0094fb;
+    border-radius: 50%;
+    /* Inner gradient for a 3D concave look */
+    background: linear-gradient(135deg, #ffffff 0%, #e0f7ff 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 5px rgba(0, 148, 251, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.circle:hover {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 148, 251, 0.5);
+}
+
+.reminder-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.reminder-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #004a75;
+}
+
+.reminder-date {
+    font-size: 0.9rem;
+    /* Accent orange with a blue undertone */
+    color: #e97724;
+    font-weight: 600;
+}
+
+/* --- Edit Button (Action Button) --- */
+.edit-btn {
+    /* Vibrant blue gradient */
+    background: linear-gradient(135deg, #00bfff 0%, #0094fb 50%, #004a75 100%);
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    
+    /* 3D Button Effect */
+    box-shadow: 0 4px 10px rgba(0, 148, 251, 0.5);
+    transition: all 0.3s ease;
+}
+
+.edit-btn:hover {
+    /* Darker, richer gradient on hover */
+    background: linear-gradient(135deg, #0094fb 0%, #004a75 100%);
+    box-shadow: 0 6px 15px rgba(0, 148, 251, 0.7);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.edit-btn:active {
+    /* Press-down effect */
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.edit-btn:focus {
+    outline: 2px solid #00bfff;
+    outline-offset: 2px;
+}
+
+/* --- Floating Add Reminder Bar --- */
+.add-reminder {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    /* Soft blue-tinted gradient background */
+    background: linear-gradient(90deg, #fefefe 0%, #e0f7ff 50%, #ffffff 100%);
+    padding: 15px 25px;
+    border-radius: 50px;
+    /* Premium floating shadow with blue */
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.15), 
+        0 0 10px rgba(0, 148, 251, 0.2);
+    width: 90%;
+    max-width: 520px;
+    border: 1px solid rgba(0, 148, 251, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.add-reminder:hover {
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.2), 
+        0 0 15px rgba(0, 148, 251, 0.3);
+}
+
+.add-reminder input {
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    flex: 1;
+    background-color: transparent;
+    color: #333;
+}
+
+.add-reminder input::placeholder {
+    color: #777;
+    opacity: 1; /* For Firefox */
+}
+
+/* Add vendor prefixes for better browser support */
+.add-reminder input::-webkit-input-placeholder {
+    color: #777;
+}
+
+.add-reminder input::-moz-placeholder {
+    color: #777;
+}
+
+.add-reminder input:-ms-input-placeholder {
+    color: #777;
+}
+
+/* --- Add Button (Plus Icon) --- */
+.add-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    /* Dynamic gradient for the button */
+    background: linear-gradient(45deg, #0094fb 0%, #00bfff 50%, #004a75 100%);
+    color: white;
+    border: none;
+    font-size: 1.6rem;
+    margin-left: 15px;
+    cursor: pointer;
+    font-weight: 400;
+    
+    /* 3D Circular Button Effect */
+    box-shadow: 0 4px 10px rgba(0, 148, 251, 0.6);
+    transition: all 0.3s ease;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-btn:hover {
+    /* Deeper gradient and scale effect */
+    background: linear-gradient(45deg, #004a75 0%, #0094fb 100%);
+    box-shadow: 0 6px 15px rgba(0, 148, 251, 0.8);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.add-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.add-btn:focus {
+    outline: 2px solid #00bfff;
+    outline-offset: 2px;
+}
+
+/* --- Reminder Actions (Edit/Delete Buttons) --- */
+.reminder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reminder-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+    background: linear-gradient(180deg, #0074d9 0%, #0054b4 100%);
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 10px rgba(0, 116, 217, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.delete-btn {
+    background: linear-gradient(180deg, #d9534f 0%, #c12f2a 100%);
+    box-shadow: 0 4px 10px rgba(217, 83, 79, 0.25);
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 116, 217, 0.35);
+}
+
+.edit-btn:active,
+.delete-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px;
+        padding: 15px 20px;
     }
-
-    header h1 {
-      font-size: 1.3rem;
-      font-weight: 600;
-    }
-
-  
-
     .section-title {
-      margin: 20px 16px 10px;
-      color: #777;
-      font-size: 0.9rem;
-      font-weight: 500;
+        margin: 20px 20px 15px;
+        font-size: 1rem;
     }
-
     .reminder {
-      background-color: white;
-      display: flex;
-      justify-content: space-between;  /* 👈 This moves the edit button to the right */
-      align-items: center;
-      padding: 16px;
-      margin: 0 16px;
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        padding: 18px;
+        margin: 10px 0;
     }
-
-    .reminder-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .circle {
-      width: 20px;
-      height: 20px;
-      border: 2px solid #0094fb;
-      border-radius: 50%;
-    }
-
-    .reminder-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .reminder-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .reminder-date {
-      font-size: 0.85rem;
-      color: #e97724;
-    }
-
-    .edit-btn {
-      background-color: #0094fb;
-      border: none;
-      color: white;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      transition: background 0.3s;
-    }
-
-    .edit-btn:hover {
-      background-color: #0094fb;
-    }
-
     .add-reminder {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: white;
-      padding: 10px 16px;
-      border-radius: 50px;
-      box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+        width: 95%;
+        padding: 12px 20px;
     }
-
-    .add-reminder input {
-      border: none;
-      outline: none;
-      font-size: 0.9rem;
-      flex: 1;
-    }
-
     .add-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background-color: #bfbfbf;
-      color: white;
-      border: none;
-      font-size: 2rem;
-      margin-left: 8px;
-      cursor: pointer;
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
     }
+}

@@ -4,26 +4,41 @@
 {% block title %}Edit Task{% endblock %}
 
 {% block content %}
-  <link rel="stylesheet" href="{% static 'css/edit_task_style.css' %}">
+    <!-- 
+        NOTE: The explicit link to the Inter font has been removed. 
+        Ensure the font is loaded in your base.html or another stylesheet
+        for the correct typography defined in your CSS.
+    -->
+    
+    <!-- Link to the external CSS for styling (css/edit_task_style.css) -->
+    <link rel="stylesheet" href="{% static 'css/edit_task_style.css' %}">
 
-  <div class="edit-container">
-    <h1>Edit Task</h1>
+    <div class="edit-container">
+        <h1>Edit Task</h1>
 
-    <form action="#" method="post">
-      {% csrf_token %}
+        <form method="post">
+            <!-- Django CSRF token is required for form submission -->
+            {% csrf_token %}
 
-      <div class="form-group">
-        <label for="title">Title</label>
-        <input type="text" id="title" name="title" value="{{ task.title }}" required>
-      </div>
+            <div class="form-group">
+                <label for="title">Title</label>
+                <!-- Pre-populating the input field with the current task's title -->
+                <input type="text" id="title" name="title" value="{{ task.title }}" required>
+            </div>
 
-      <div class="form-group">
-        <label for="note">Note</label>
-        <textarea id="note" name="note" rows="4">{{ task.note }}</textarea>
-      </div>
+            <div class="form-group">
+                <label for="note">Note</label>
+                <!-- Pre-populating the textarea with the current task's note -->
+                <textarea id="note" name="note" rows="4">{{ task.note }}</textarea>
+            </div>
 
-      <button type="submit" class="save-btn">Save Changes</button>
-      <a href="{% url 'all' %}" class="back-btn">⬅️ Back to Dashboard</a>
-    </form>
-  </div>
+            <button type="submit" class="save-btn">Save Changes</button>
+            
+            <!-- 
+                The "Back to Dashboard" link using the beautifully styled .back-btn class.
+                This provides the inverted outline effect you requested.
+            -->
+            <a href="{% url 'all' %}" class="back-btn">⬅️ Back to Dashboard</a>
+        </form>
+    </div>
 {% endblock %}

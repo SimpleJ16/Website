@@ -9,27 +9,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <script src="{% static 'javascript/completed_task_script.js' %}"></script>
-  <meta charset="UTF-8">
-  <title>Completed Tasks</title>
-  <link rel="stylesheet" href="{% static 'css/completed_task_style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Tasks</title>
+    
+    <!-- MANDATORY JS SCRIPT LINK -->
+    <script src="{% static 'javascript/completed_task_script.js' %}"></script>
+    
+    <!-- MANDATORY CSS LINK -->
+    <link rel="stylesheet" href="{% static 'css/completed_task_style.css' %}">
 </head>
 <body>
 
-  <h2>Completed Tasks</h2>
-  <a href="{% url 'all' %}"
-        style="display: inline-block; text-align: center; width: 100%; background-color: #ccc; color: #333; text-decoration: none; padding: 10px; font-size: 15px; border-radius: 8px; margin-top: 10px; display: block;">
+    <h2>Completed Tasks</h2>
+
+    <!-- This link is styled by the CSS. In Django, replace '#' with your actual URL tag: -->
+    <!-- <a href="{% url 'all' %}" class="back-btn"> -->
+    <a href="{% url 'all' %}" class="back-btn">
         ⬅️ Back to Dashboard
-      </a>
+    </a>
 
-  <ul class="task-list">
-    <li class="task-item">
-      <span>Finish UI Design</span>
-      <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
-    </li>
-  </ul>
+    <ul class="task-list" id="task-list">
+        <!-- Tasks will be dynamically loaded here by JavaScript, but here are samples: -->
+        <li class="task-item completed">
+            <div class="task-info">
+                <div class="task-title">Finish UI Design</div>
+                <div class="task-meta">Completed on: 11/01/2025</div>
+            </div>
+            <!-- When integrated with Firebase, this button will call logic from the linked JS file -->
+            <button class="delete-btn" data-id="task_id_1">Delete</button>
+        </li>
 
-  
-  {% endblock %}
+        <li class="task-item completed">
+            <div class="task-info">
+                <div class="task-title">Review Project Docs</div>
+                <div class="task-meta">Completed on: 10/28/2025</div>
+            </div>
+            <button class="delete-btn" data-id="task_id_2">Delete</button>
+        </li>
+    </ul>
+
+    <!-- The JavaScript link is already included in the <head> -->
 </body>
 </html>
+{% endblock %}
+

@@ -1,65 +1,114 @@
- body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f5f5f5;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    /* Deep, luxurious blue gradient background */
+    background: linear-gradient(135deg, #001f3f 0%, #0074d9 100%); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
 
-    .container {
-      background-color: #fff;
-      padding: 25px 30px;
-      border-radius: 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
-    }
+/* --- Container (The 3D Form Card) --- */
+.container {
+    /* Subtle white gradient for a glossy, polished card surface */
+    background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+    padding: 35px 40px; /* Increased padding */
+    border-radius: 20px; /* Softer, more premium rounded corners */
+    
+    /* The 3D Lift and Blue Glow Effect */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.2), /* Deeper shadow for elevation */
+        0 0 40px rgba(0, 116, 217, 0.3); /* Blue outer glow */
+    
+    width: 90%;
+    max-width: 450px; /* Increased max width */
+    transition: all 0.3s ease;
+}
 
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-      color: #333;
-    }
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    /* Deep blue text color: #004a75 */
+    color: #004a75; 
+    font-size: 2em;
+    font-weight: 700;
+    /* Subtle text shadow for a 3D letterpress effect */
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
 
-    .form-group {
-      margin-bottom: 15px;
-    }
+/* --- Form Groups and Labels --- */
+.form-group {
+    margin-bottom: 20px; /* Increased margin */
+}
 
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #555;
-    }
+label {
+    display: block;
+    font-weight: 700; /* Bolder label */
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 1.05em;
+}
 
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      box-sizing: border-box;
-    }
+/* --- Form Inputs (Text and Textarea) --- */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    /* Stronger blue border */
+    border: 2px solid #0074d9; 
+    border-radius: 10px; /* Softer corners */
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #f7f9fc; /* Off-white background */
+    transition: all 0.3s ease;
+    /* Subtle inner shadow for a 'pressed-in' 3D effect */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
 
-    textarea {
-      resize: none;
-    }
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #00bfff; /* Lighter, glowing focus border */
+    /* Stronger glow on focus */
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.2), 
+        0 0 12px rgba(0, 116, 217, 0.6); 
+}
 
-    .save-btn {
-      width: 100%;
-      background-color: #0094fb;
-      color: white;
-      border: none;
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
+textarea {
+    resize: none;
+    min-height: 100px; /* Set a default height */
+}
 
-    .save-btn:hover {
-      background-color: #0094fb;
-    }
+/* --- Save Button (The 3D Action Button) --- */
+.save-btn {
+    width: 100%;
+    /* Blue button gradient for depth */
+    background: linear-gradient(180deg, #0074d9 0%, #0054b4 100%); 
+    color: white;
+    border: none;
+    padding: 15px; /* Larger hit area */
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    
+    /* Button 3D effect (Subtle lift) */
+    box-shadow: 0 5px 15px rgba(0, 116, 217, 0.4);
+}
+
+.save-btn:hover {
+    /* Slightly darker gradient on hover */
+    background: linear-gradient(180deg, #0054b4 0%, #003366 100%);
+    box-shadow: 0 8px 20px rgba(0, 116, 217, 0.6); /* More pronounced shadow */
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.save-btn:active {
+    transform: translateY(1px); /* Press-down effect */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}

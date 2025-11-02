@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+    <!-- Linking to the correct stylesheet containing the new header styles -->
+    <link rel="stylesheet" type="text/css" href="{% static 'css/sign_in_style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- New structure to apply the 3D Gradient Header CSS styles -->
+        <div class="reminder-header">
+            <h2>Create Account</h2>
+        </div>
+
+        <form action="{% url 'all' %}" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Username" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <div class="footer">
+            Already have an account? <a href="{% url 'login' %}">Sign In</a>
+        </div>
+    </div>
+</body>
+</html>
+

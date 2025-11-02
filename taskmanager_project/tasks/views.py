@@ -29,7 +29,7 @@ def add(request):
     return render(request, 'users/add.html')
 
 def sign(request):
-    return render(request, 'sign up.html')
+    return render(request, 'sign_up.html')
 
 
 

@@ -39,9 +39,11 @@
   </div>
 
   <div class="add-reminder">
-    <input type="text" placeholder="Add reminder">
-    <a href="{% url 'add' %}"><button class="add-btn">＋</button></a>
+    <input id="new-reminder-input" type="text" placeholder="Add reminder">
+    <button id="add-reminder-btn" class="add-btn" type="button">＋</button>
   </div>
+  <!-- Add script include just before the end of the content block so DOM exists -->
+  <script src="{% static 'javascript/reminders.js' %}"></script>
  {% endblock %}
 
  

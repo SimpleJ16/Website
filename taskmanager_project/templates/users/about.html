@@ -1,9 +1,40 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}About{% endblock %}
 
 {% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 
 <h2>About Page</h2>
-<p>This is the about page content.</p>
+<p>
+    Welcome to <strong>Reminder</strong>!<br><br>
+    Reminder was created with a simple mission: to clear your mind and organize your life. 
+    We believe that remembering everything shouldn't be a chore. Our app provides a beautiful, fast, 
+    and reliable way to capture tasks, deadlines, and important events as soon as they cross your mind.
+</p>
+
+<p>
+    Forget the clutter of sticky notes and complex calendar apps. Reminder focuses purely on what matters most, 
+    delivered in an elegant, distraction-free environment that is consistent across all your devices.
+</p>
+
+<h3>Key Features You'll Love</h3>
+<ul>
+    <li><strong>Real-Time Sync:</strong> Your reminders are instantly updated across all your logged-in sessions using a modern database architecture.</li>
+    <li><strong>Intuitive 3D Design:</strong> Our clean, 3D interface makes managing tasks feel effortless and enjoyable, matching the premium look of the whole application.</li>
+    <li><strong>Focus on Simplicity:</strong> No unnecessary menus or confusing options—just quick, reliable reminder creation and deletion.</li>
+    <li><strong>Flexible Task Capture:</strong> Easily add short notes or long, detailed descriptions for any event you need to remember.</li>
+</ul>
+
+<h3>Our Vision</h3>
+<p>
+    We aim to be the most trusted and visually appealing productivity tool available. 
+    Every design choice, from the deep blue palette to the dimensional button effects, 
+    is made to enhance usability and provide a premium user experience with every interaction.
+</p>
+
+<p>
+    Ready to take control of your day? Start adding your first reminder now and experience the difference!
+</p>
 {% endblock %}
